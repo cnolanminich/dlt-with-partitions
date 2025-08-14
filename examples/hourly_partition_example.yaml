@@ -1,0 +1,12 @@
+# Example: Hourly partitioned DLT load
+# Note: Hourly partitions require start_date with hour format
+type: dlt_with_partitions.components.dlt_with_partitions.DltDailyLoadComponent
+
+attributes:
+  start_date: "2024-08-14-00:00"
+  timezone: "UTC"
+  max_partitions_per_run: 3
+  group_name: "hourly_data_loads"
+  dataset_name: "hourly_sample_data"
+  database_path: "data/hourly_sample.duckdb"
+  partition_type: "hourly"

@@ -1,0 +1,55 @@
+# Example configurations for different partition types
+
+# Daily partitioning (default)
+daily_loads:
+  type: dlt_with_partitions.components.dlt_partitioned_loads.loads.DltPartitionedLoadComponent
+  attributes:
+    partition_type: "daily"
+    start_date: "2025-01-01"
+    timezone: "UTC"
+    max_partitions_per_run: 1
+    loads:
+      - pipeline: "dlt_with_partitions.sources.pipeline.sample_pipeline"
+        source: "dlt_with_partitions.sources.sample_source.sample_source"
+
+---
+
+# Weekly partitioning
+weekly_loads:
+  type: dlt_with_partitions.components.dlt_partitioned_loads.loads.DltPartitionedLoadComponent
+  attributes:
+    partition_type: "weekly"
+    start_date: "2025-01-01"
+    timezone: "UTC"
+    max_partitions_per_run: 2
+    loads:
+      - pipeline: "dlt_with_partitions.sources.pipeline.sample_pipeline"
+        source: "dlt_with_partitions.sources.sample_source.sample_source"
+
+---
+
+# Monthly partitioning
+monthly_loads:
+  type: dlt_with_partitions.components.dlt_partitioned_loads.loads.DltPartitionedLoadComponent
+  attributes:
+    partition_type: "monthly"
+    start_date: "2025-01-01"
+    timezone: "UTC"
+    max_partitions_per_run: 1
+    loads:
+      - pipeline: "dlt_with_partitions.sources.pipeline.sample_pipeline"
+        source: "dlt_with_partitions.sources.sample_source.sample_source"
+
+---
+
+# Hourly partitioning
+hourly_loads:
+  type: dlt_with_partitions.components.dlt_partitioned_loads.loads.DltPartitionedLoadComponent
+  attributes:
+    partition_type: "hourly"
+    start_date: "2025-01-01"
+    timezone: "UTC"
+    max_partitions_per_run: 1
+    loads:
+      - pipeline: "dlt_with_partitions.sources.pipeline.sample_pipeline"
+        source: "dlt_with_partitions.sources.sample_source.sample_source"

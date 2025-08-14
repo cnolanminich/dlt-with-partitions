@@ -1,0 +1,31 @@
+type: dlt_with_partitions.components.dlt_partitioned_loads.loads.DltPartitionedLoadComponent
+
+attributes:
+  # Partitioning configuration
+  partition_type: "daily"
+  start_date: "2025-01-01"
+  timezone: "UTC"
+  max_partitions_per_run: 1
+  partition_param_name: "partition_date"  # Parameter name to pass to DLT source
+  
+  # DLT loads configuration
+  loads:
+    - pipeline: "dlt_with_partitions.sources.pipeline.sample_pipeline"
+      source: "dlt_with_partitions.sources.sample_source.daily_source_instance"  # Use daily-specific source instance
+---
+
+
+type: dlt_with_partitions.components.dlt_partitioned_loads.loads.DltPartitionedLoadComponent
+
+attributes:
+  # Partitioning configuration
+  partition_type: "weekly"
+  start_date: "2025-01-01"
+  timezone: "UTC"
+  max_partitions_per_run: 1
+  partition_param_name: "partition_date"  # Parameter name to pass to DLT source
+  
+  # DLT loads configuration
+  loads:
+    - pipeline: "dlt_with_partitions.sources.pipeline.sample_pipeline"
+      source: "dlt_with_partitions.sources.sample_source.weekly_source_instance"  # Use weekly-specific source instance

@@ -1,0 +1,11 @@
+# Example: Weekly partitioned DLT load  
+type: dlt_with_partitions.components.dlt_with_partitions.DltDailyLoadComponent
+
+attributes:
+  start_date: "2024-01-01"
+  timezone: "UTC"
+  max_partitions_per_run: 1
+  group_name: "weekly_data_loads"
+  dataset_name: "weekly_sample_data"
+  database_path: "data/weekly_sample.duckdb"
+  partition_type: "weekly"

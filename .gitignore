@@ -1,0 +1,7 @@
+/.tmp_dagster_home_0ftg7shr
+*.db
+/.tmp_dagster_home_idghnnab
+/.tmp_dagster*
+*.duckdb
+.DS_Store
+*.pyc
